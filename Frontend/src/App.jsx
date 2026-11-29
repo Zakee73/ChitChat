@@ -2,6 +2,7 @@ import SignUp from "./SignUp";
 import LogIn from "./LogIn";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
+import InstallPrompt from "./components/ui/InstallPrompt.jsx";
 
 import "./App.css";
 import Home from "./Home";
@@ -12,6 +13,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <InstallPrompt />
       <Toaster
         position="top-right"
         richColors
