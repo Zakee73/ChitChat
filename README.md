@@ -1,5 +1,5 @@
 
-
+<div align="center">
 
 # 💬 ChitChat
 
@@ -7,7 +7,21 @@
 
 A real-time messaging application built with the **MERN Stack** and **Socket.IO**.
 
+<br/>
+
+<a href="https://chit-chat-eight-psi.vercel.app">
+  <img src="https://img.shields.io/badge/🚀_Live_Demo-Visit_ChitChat-6C5CE7?style=for-the-badge" />
+</a>
+
+<a href="https://github.com/Zakee73/ChitChat">
+  <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" />
+</a>
+
+<br/>
+
 **Real-Time Messaging • Secure Authentication • Modern UI**
+
+</div>
 
 ---
 
@@ -189,21 +203,22 @@ Contributions are always welcome!
 
 ## 👨‍💻 Author
 
-
+<div align="center">
 
 ### Mohd Zakee
 
+[![GitHub](https://img.shields.io/badge/GitHub-Zakee73-181717?style=for-the-badge&logo=github)](https://github.com/Zakee73)
 
 *Built with ❤️ and a passion for development.*
 
-
+</div>
 
 ---
 
-
+<div align="center">
 
 ### ⭐ If you like ChitChat, don't forget to star the repository!
 
 **Thanks for visiting ChitChat! 💬**
 
-
+</div>
