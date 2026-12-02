@@ -587,6 +587,7 @@ const fileInputRef = useRef(null);
 
     <Button
       type="button"
+      className="hidden"
       variant="ghost"
       size="icon"
       onClick={() => setShowEmojiPicker((prev) => !prev)}
