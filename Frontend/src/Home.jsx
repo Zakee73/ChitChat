@@ -322,11 +322,7 @@ const fileInputRef = useRef(null);
                           </span>
                         </div>
 
-                        <div className="mt-1">
-                          <p className="truncate text-xs text-slate-400">
-                            {contact.email}
-                          </p>
-                        </div>
+                        
                       </div>
                     </button>
                   ))}
