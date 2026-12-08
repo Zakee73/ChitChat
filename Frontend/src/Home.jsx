@@ -198,9 +198,7 @@ const fileInputRef = useRef(null);
     navigate("/login", { replace: true });
   }
       }
-  async function setProfile(){ 
-   setShowProfile(!showProfile);
-  }
+  
 
   return (
     <main className="h-dvh overflow-hidden bg-slate-950 p-0 text-white sm:p-3 md:p-5">
@@ -228,73 +226,73 @@ const fileInputRef = useRef(null);
                 </p>
               </div>
             </div>
-            {showProfile ? <Button
-              variant="ghost"
-              onClick = {setProfile}             
-              size="icon"
-              className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
-              aria-label="New chat"
-            >
-              <X size={34} /> : <CircleUser size={34} />   
-            </Button>         
-             }
-              {showProfile && (
-  <div className="absolute right-5 top-20 z-50 w-62 rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+            <div className="relative">
+  <Button
+    variant="ghost"
+    size="icon"
+    onClick={() => setShowProfile((prev) => !prev)}
+    className="h-10 w-10 text-slate-300 hover:bg-slate-800 hover:text-white"
+    aria-label="Toggle profile"
+  >
+    {showProfile ? <X size={22} /> : <CircleUser size={26} />}
+  </Button>
 
-    {/* Profile Header */}
-    <div className="flex flex-col items-center gap-3">
+  {showProfile && (
+    <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-700 bg-slate-900 p-4 shadow-2xl">
 
-      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-700">
-        {authUser?.coverImage :
-        <CircleUser size={50} className="text-slate-300" />}
+      {/* Profile image */}
+      <div className="flex flex-col items-center gap-2">
+        <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-slate-700">
+          {authUser?.coverImage ? (
+            <img
+              src={authUser.coverImage}
+              alt="Profile"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <CircleUser size={36} className="text-slate-300" />
+          )}
+        </div>
+
+        <div className="text-center">
+          <h3 className="text-base font-semibold text-white">
+            {authUser?.username || "User"}
+          </h3>
+          <p className="text-xs text-slate-400">
+            {authUser?.email || ""}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs text-green-400">
+          <span className="h-2 w-2 rounded-full bg-green-400" />
+          Online
+        </div>
       </div>
 
-      <div className="text-center">
-        <h3 className="text-lg font-semibold text-white">
-          {authUser?.username || "User"}
-        </h3>
+      <Separator className="my-3 bg-slate-700" />
 
-        <p className="text-sm text-slate-400">
-          {authUser?.email || ""}
-        </p>
-      </div>
+      <Button
+        variant="outline"
+        className="mb-2 h-9 w-full border-slate-700 bg-slate-800 text-sm text-white hover:bg-slate-700"
+        onClick={() => setShowProfile(false)}
+      >
+        Edit Profile
+      </Button>
 
-      <div className="flex items-center gap-2 text-sm text-green-400">
-        <span className="h-2 w-2 rounded-full bg-green-400" />
-        Online
-      </div>
-
+      <Button
+        variant="ghost"
+        className="h-9 w-full bg-red-500/10 text-sm text-red-400 hover:bg-red-500/20 hover:text-red-300"
+        onClick={() => {
+          setShowProfile(false);
+          handleLogout();
+        }}
+      >
+        <LogOut size={16} className="mr-2" />
+        Logout
+      </Button>
     </div>
-
-    <Separator className="my-4 bg-slate-700" />
-
-    {/* Edit Profile */}
-    <Button
-      variant="outline"
-      className="mb-3 w-full border-slate-700 bg-slate-800 text-white hover:bg-slate-700"
-      onClick={() => {
-        setShowProfile(false);
-        // Add edit profile functionality here
-      }}
-    >
-      Edit Profile
-    </Button>
-
-    {/* Logout */}
-    <Button
-      variant="destructive"
-      className="w-full"
-      onClick={() => {
-        setShowProfile(false);
-        handleLogout();
-      }}
-    >
-      <LogOut size={18} className="mr-2" />
-      Logout
-    </Button>
-
-  </div>
-)}
+  )}
+</div>
             
           </div>
 
