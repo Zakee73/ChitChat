@@ -811,63 +811,10 @@ export default function Home() {
                             </div>
 
                             {/* Reactions */}
-                            {item.reactions?.length > 0 && (
-                              <div className="mt-2 flex flex-wrap justify-end gap-1">
-                                {item.reactions.map(
-                                  (reaction, index) => (
-                                    <button
-                                      key={`${reaction.userId?._id || reaction.userId}-${index}`}
-                                      type="button"
-                                      onClick={() =>
-                                        toggleReaction(
-                                          item._id,
-                                          reaction.emoji
-                                        )
-                                      }
-                                      className="rounded-full bg-black/20 px-2 py-1 text-xs hover:bg-black/30"
-                                      title="Remove or change reaction"
-                                    >
-                                      {reaction.emoji}
-                                    </button>
-                                  )
-                                )}
-                              </div>
-                            )}
+                            
 
                             {/* Message actions */}
-                            <div className="mt-2 flex flex-wrap items-center justify-end gap-1">
-                              <button
-                                type="button"
-                                title="Like"
-                                onClick={() =>
-                                  toggleReaction(item._id, "👍")
-                                }
-                                className="rounded p-1 hover:bg-black/20"
-                              >
-                                👍
-                              </button>
-
-                              <button
-                                type="button"
-                                title="Love"
-                                onClick={() =>
-                                  toggleReaction(item._id, "❤️")
-                                }
-                                className="rounded p-1 hover:bg-black/20"
-                              >
-                                ❤️
-                              </button>
-
-                              <button
-                                type="button"
-                                title="Laugh"
-                                onClick={() =>
-                                  toggleReaction(item._id, "😂")
-                                }
-                                className="rounded p-1 hover:bg-black/20"
-                              >
-                                😂
-                              </button>
+                            
 
                               <button
                                 type="button"
@@ -948,19 +895,7 @@ export default function Home() {
                 )}
 
                 {/* Emoji picker */}
-                {showEmojiPicker && (
-                  <div className="absolute bottom-20 left-3 z-50">
-                    <EmojiPicker
-                      onEmojiClick={(emojiData) =>
-                        setMessage(
-                          (prev) => prev + emojiData.emoji
-                        )
-                      }
-                      theme="dark"
-                      height={350}
-                    />
-                  </div>
-                )}
+                
 
                 {/* Selected file */}
                 {selectedFile && (
