@@ -236,6 +236,62 @@ const fileInputRef = useRef(null);
               aria-label="New chat"
             >
               <X size={34} />
+              {showProfile && (
+  <div className="absolute right-5 top-20 z-50 w-72 rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+
+    {/* Profile Header */}
+    <div className="flex flex-col items-center gap-3">
+
+      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-700">
+        <CircleUser size={50} className="text-slate-300" />
+      </div>
+
+      <div className="text-center">
+        <h3 className="text-lg font-semibold text-white">
+          {authUser?.fullName || "User"}
+        </h3>
+
+        <p className="text-sm text-slate-400">
+          {authUser?.email || ""}
+        </p>
+      </div>
+
+      <div className="flex items-center gap-2 text-sm text-green-400">
+        <span className="h-2 w-2 rounded-full bg-green-400" />
+        Online
+      </div>
+
+    </div>
+
+    <Separator className="my-4 bg-slate-700" />
+
+    {/* Edit Profile */}
+    <Button
+      variant="outline"
+      className="mb-3 w-full border-slate-700 bg-slate-800 text-white hover:bg-slate-700"
+      onClick={() => {
+        setShowProfile(false);
+        // Add edit profile functionality here
+      }}
+    >
+      Edit Profile
+    </Button>
+
+    {/* Logout */}
+    <Button
+      variant="destructive"
+      className="w-full"
+      onClick={() => {
+        setShowProfile(false);
+        handleLogout();
+      }}
+    >
+      <LogOut size={18} className="mr-2" />
+      Logout
+    </Button>
+
+  </div>
+)}
               
             </Button> : <Button
               variant="ghost"
