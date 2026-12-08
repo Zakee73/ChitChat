@@ -227,10 +227,10 @@ const fileInputRef = useRef(null);
             <Button
               variant="ghost"
               size="icon"
-              className="text-slate-300 hover:bg-slate-800 hover:text-white h-7 w-7"
+              className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
               aria-label="New chat"
             >
-              <CircleUser size={26} />
+              <CircleUser size={34} />
             </Button>
           </div>
 
