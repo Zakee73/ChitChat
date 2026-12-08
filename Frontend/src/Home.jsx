@@ -230,7 +230,7 @@ const fileInputRef = useRef(null);
               className="text-slate-300 hover:bg-slate-800 hover:text-white"
               aria-label="New chat"
             >
-              <CircleUser size={26} />
+              <CircleUser size={30} />
             </Button>
           </div>
 
