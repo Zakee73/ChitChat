@@ -13,7 +13,7 @@ import {
   Smile,
   LogOut,
   Plus,
-  User,
+  CircleUser,
 } from "lucide-react";
 import EmojiPicker from "emoji-picker-react";
 import { Button } from "@/components/ui/button";
@@ -230,7 +230,7 @@ const fileInputRef = useRef(null);
               className="text-slate-300 hover:bg-slate-800 hover:text-white"
               aria-label="New chat"
             >
-              <User size={21} />
+              <CircleUser size={21} />
             </Button>
           </div>
 
