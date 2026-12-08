@@ -231,10 +231,10 @@ const fileInputRef = useRef(null);
     variant="ghost"
     size="icon"
     onClick={() => setShowProfile((prev) => !prev)}
-    className="h-10 w-10 text-slate-300 hover:bg-slate-800 hover:text-white"
+    className="h-12 w-12 text-slate-300 hover:bg-slate-800 hover:text-white"
     aria-label="Toggle profile"
   >
-    {showProfile ? <X size={22} /> : <CircleUser size={26} />}
+    {showProfile ? <X size={30} /> : <CircleUser size={34} />}
   </Button>
 
   {showProfile && (
