@@ -235,20 +235,23 @@ const fileInputRef = useRef(null);
               className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
               aria-label="New chat"
             >
-              <X size={34} />
+              <X size={34} /> : <CircleUser size={34} />   
+            </Button>         
+             }
               {showProfile && (
-  <div className="absolute right-5 top-20 z-50 w-72 rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
+  <div className="absolute right-5 top-20 z-50 w-62 rounded-xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
 
     {/* Profile Header */}
     <div className="flex flex-col items-center gap-3">
 
       <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-700">
-        <CircleUser size={50} className="text-slate-300" />
+        {authUser?.coverImage :
+        <CircleUser size={50} className="text-slate-300" />}
       </div>
 
       <div className="text-center">
         <h3 className="text-lg font-semibold text-white">
-          {authUser?.fullName || "User"}
+          {authUser?.username || "User"}
         </h3>
 
         <p className="text-sm text-slate-400">
@@ -292,18 +295,6 @@ const fileInputRef = useRef(null);
 
   </div>
 )}
-              
-            </Button> : <Button
-              variant="ghost"
-              onClick = {setProfile}             
-              size="icon"
-              className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
-              aria-label="New chat"
-            >
-              <CircleUser size={34} />
-              
-            </Button> }
-
             
           </div>
 
