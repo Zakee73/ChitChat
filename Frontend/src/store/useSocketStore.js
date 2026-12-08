@@ -32,17 +32,44 @@ const useSocketStore = create((set, get) => ({
 
       if (
         selectedUser &&
-        String(newMessage.senderId) === String(selectedUser._id)
+        (
+          String(newMessage.senderId) === String(selectedUser._id) ||
+          String(newMessage.receiverId) === String(selectedUser._id)
+        )
       ) {
         addMessage(newMessage);
       }
+    });
+
+    socket.on("messageUpdated", (updatedMessage) => {
+      useChatStore.setState((state) => ({
+        messages: state.messages.map((item) =>
+          item._id === updatedMessage._id ? updatedMessage : item
+        ),
+      }));
+    });
+
+    socket.on("messageDeleted", ({ messageId }) => {
+      useChatStore.setState((state) => ({
+        messages: state.messages.filter(
+          (item) => item._id !== messageId
+        ),
+      }));
+    });
+
+    socket.on("messageReactionUpdated", ({ messageId, reactions }) => {
+      useChatStore.setState((state) => ({
+        messages: state.messages.map((item) =>
+          item._id === messageId ? { ...item, reactions } : item
+        ),
+      }));
     });
 
     set({ socket });
   },
 
   disconnectSocket: () => {
-    const socket = get().socket; 
+    const socket = get().socket;
 
     if (socket) {
       socket.removeAllListeners();
