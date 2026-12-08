@@ -110,6 +110,59 @@ export  const getAllUsers = async (req, res) => {
     });
   }
 };
+const updateProfile = asyncHandler(async (req, res) => {
+  const { username } = req.body;
 
+  const updateFields = {};
 
-export {registerUser,loginUser,logoutUser}
+  // Update username if provided
+  if (username !== undefined) {
+    const trimmedUsername = username.trim();
+
+    if (!trimmedUsername) {
+      throw new ApiError(400, "Username cannot be empty");
+    }
+
+    updateFields.username = trimmedUsername;
+  }
+
+  // Upload new profile picture only if user selected one
+  if (req.file?.path) {
+    const uploadedImage = await uploadOnCloudinary(req.file.path);
+
+    if (!uploadedImage?.secure_url) {
+      throw new ApiError(500, "Profile picture upload failed");
+    }
+
+    updateFields.coverImage = uploadedImage.secure_url;
+  }
+
+  if (Object.keys(updateFields).length === 0) {
+    throw new ApiError(400, "No profile changes provided");
+  }
+
+  const updatedUser = await User.findByIdAndUpdate(
+    req.user._id,
+    {
+      $set: updateFields,
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  ).select("-password -token");
+
+  if (!updatedUser) {
+    throw new ApiError(404, "User not found");
+  }
+
+  return res.status(200).json(
+    new ApiResponse(
+      200,
+      { user: updatedUser },
+      "Profile updated successfully"
+    )
+  );
+});
+
+export {registerUser,loginUser,logoutUser,updateProfile}
