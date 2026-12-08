@@ -231,6 +231,7 @@ const fileInputRef = useRef(null);
               aria-label="New chat"
             >
               <CircleUser size={34} />
+              Me
             </Button>
           </div>
 
