@@ -274,7 +274,7 @@ const fileInputRef = useRef(null);
       <Button
         variant="outline"
         className="mb-2 h-9 w-full border-slate-700 bg-slate-800 text-sm text-white hover:bg-slate-700"
-        onClick={() => setShowProfile(false)}
+        onClick={() => {setShowProfile(false)navigate("/edit-profile");}}
       >
         Edit Profile
       </Button>
