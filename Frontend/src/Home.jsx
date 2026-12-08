@@ -14,6 +14,7 @@ import {
   LogOut,
   Plus,
   CircleUser,
+  X,
 } from "lucide-react";
 import EmojiPicker from "emoji-picker-react";
 import { Button } from "@/components/ui/button";
@@ -77,6 +78,7 @@ function ContactAvatar({ contact, size = "h-12 w-12" }) {
 
 export default function Home() {
   const [search, setSearch] = useState("");
+  const [showProfile , setShowProfile] = useState(false);
   const [message, setMessage] = useState("");
   const [showChat, setShowChat] = useState(false);
 const [selectedFile, setSelectedFile] = useState(null);
@@ -196,6 +198,9 @@ const fileInputRef = useRef(null);
     navigate("/login", { replace: true });
   }
       }
+  async function setProfile(){ 
+   setShowProfile(!showProfile);
+  }
 
   return (
     <main className="h-dvh overflow-hidden bg-slate-950 p-0 text-white sm:p-3 md:p-5">
@@ -223,16 +228,27 @@ const fileInputRef = useRef(null);
                 </p>
               </div>
             </div>
-
-            <Button
+            {showProfile ? <Button
               variant="ghost"
+              onClick = {setProfile}             
+              size="icon"
+              className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
+              aria-label="New chat"
+            >
+              <X size={34} />
+              
+            </Button> : <Button
+              variant="ghost"
+              onClick = {setProfile}             
               size="icon"
               className="text-slate-300 hover:bg-slate-800 hover:text-white h-10 w-10"
               aria-label="New chat"
             >
               <CircleUser size={34} />
-              Me
-            </Button>
+              
+            </Button> }
+
+            
           </div>
 
           <Separator className="bg-slate-800" />
