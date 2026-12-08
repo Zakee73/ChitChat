@@ -15,6 +15,9 @@ import {
   Plus,
   CircleUser,
   X,
+  Reply,
+Pencil,
+Trash2,
 } from "lucide-react";
 import EmojiPicker from "emoji-picker-react";
 import { Button } from "@/components/ui/button";
@@ -77,6 +80,10 @@ function ContactAvatar({ contact, size = "h-12 w-12" }) {
 }
 
 export default function Home() {
+  const [replyTo, setReplyTo] = useState(null);
+const [editingMessage, setEditingMessage] = useState(null);
+const [messageSearch, setMessageSearch] = useState("");
+const [showMessageSearch, setShowMessageSearch] = useState(false);
   const [search, setSearch] = useState("");
   const [showProfile , setShowProfile] = useState(false);
   const [message, setMessage] = useState("");
@@ -90,6 +97,11 @@ const fileInputRef = useRef(null);
 
   // Chat store
   const navigate = useNavigate();
+  const editMessage = useChatStore((state) => state.editMessage);
+const deleteMessage = useChatStore((state) => state.deleteMessage);
+const toggleReaction = useChatStore((state) => state.toggleReaction);
+const searchMessages = useChatStore((state) => state.searchMessages);
+const searchResults = useChatStore((state) => state.searchResults);
   const users = useChatStore((state) => state.users);
   const selectedUser = useChatStore((state) => state.selectedUser);
   const messages = useChatStore((state) => state.messages);
@@ -125,7 +137,17 @@ const fileInputRef = useRef(null);
       window.location.replace("/login");
       return;
     }
+useEffect(() => {
+  if (!showMessageSearch || !messageSearch.trim()) {
+    return;
+  }
 
+  const timer = setTimeout(() => {
+    searchMessages(messageSearch);
+  }, 400);
+
+  return () => clearTimeout(timer);
+}, [messageSearch, showMessageSearch, searchMessages]);
     getUsers();
     connectSocket(authUser);
 
@@ -166,9 +188,48 @@ const fileInputRef = useRef(null);
  async function handleSendMessage(event) {
   event.preventDefault();
 
-  if ((!message.trim() && !selectedFile) || !selectedUser || isSendingMessage) {
+  if (isSendingMessage || (!message.trim() && !selectedFile)) {
     return;
   }
+
+  // Editing an existing text message
+  if (editingMessage) {
+    if (selectedFile) {
+      toast.error("Attachments cannot be added while editing");
+      return;
+    }
+
+    const success = await editMessage(
+      editingMessage._id,
+      message
+    );
+
+    if (success) {
+      setMessage("");
+      setEditingMessage(null);
+    }
+
+    return;
+  }
+
+  // Sending a new message or reply
+  const sentMessage = await sendMessageToBackend({
+    message,
+    file: selectedFile,
+    replyTo: replyTo?._id || null,
+  });
+
+  if (sentMessage) {
+    setMessage("");
+    setSelectedFile(null);
+    setReplyTo(null);
+    setShowEmojiPicker(false);
+
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+ }
 
   const sentMessage = await sendMessageToBackend({
     message,
@@ -422,71 +483,39 @@ const fileInputRef = useRef(null);
           {selectedUser ? (
             <>
               {/* Chat header */}
-              <header className="flex items-center gap-3 border-b border-slate-800 px-3 py-3 sm:px-5 sm:py-4">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="shrink-0 text-slate-300 hover:bg-slate-800 hover:text-white sm:hidden"
-                  onClick={() => setShowChat(false)}
-                  aria-label="Back to contacts"
-                >
-                  <ArrowLeft size={20} />
-                </Button>
 
-                <ContactAvatar
-                  contact={{
-                    ...selectedUser,
-                    online: onlineUsers.includes(
-                      String(selectedUser._id)
-                    ),
-                  }}
-                  size="h-10 w-10"
-                />
 
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-sm font-semibold sm:text-base">
-                    {selectedUser.username}
-                  </h2>
+              {showMessageSearch && (
+  <div className="border-b border-slate-800 bg-slate-900 p-3">
+    <Input
+      value={messageSearch}
+      onChange={(e) => setMessageSearch(e.target.value)}
+      placeholder="Search messages in this chat..."
+      className="border-slate-700 bg-slate-800 text-white"
+    />
 
-                  <p className="text-xs text-slate-400">
-                    {onlineUsers.includes(String(selectedUser._id)) ? (
-                      <span className="text-emerald-400">Online</span>
-                    ) : (
-                      "Offline"
-                    )}
-                  </p>
-                </div>
+    {messageSearch.trim() && (
+      <div className="mt-2 max-h-40 space-y-2 overflow-y-auto">
+        {searchResults.map((result) => (
+          <button
+            key={result._id}
+            type="button"
+            onClick={() => setShowMessageSearch(false)}
+            className="block w-full rounded-lg bg-slate-800 p-2 text-left text-sm hover:bg-slate-700"
+          >
+            {result.message || result.attachment?.fileName}
+          </button>
+        ))}
 
-                <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="hidden text-slate-400 hover:bg-slate-800 hover:text-white sm:inline-flex"
-                    aria-label="Voice call"
-                  >
-                    <Phone size={18} />
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="hidden text-slate-400 hover:bg-slate-800 hover:text-white sm:inline-flex"
-                    aria-label="Video call"
-                  >
-                    <Video size={19} />
-                  </Button>
-
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-slate-400 hover:bg-slate-800 hover:text-white"
-                    aria-label="More options"
-                  >
-                    <MoreVertical size={20} />
-                  </Button>
-                </div>
-              </header>
-
+        {searchResults.length === 0 && (
+          <p className="text-sm text-slate-400">
+            No matching messages found.
+          </p>
+        )}
+      </div>
+    )}
+  </div>
+)}
               {/* Messages */}
               <ScrollArea className="min-h-0 flex-1">
                 <div className="flex min-h-full flex-col justify-end gap-4 bg-slate-950/40 px-3 py-5 sm:px-6 sm:py-6">
