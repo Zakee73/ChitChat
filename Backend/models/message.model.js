@@ -28,26 +28,38 @@ const messageSchema = new mongoose.Schema(
     },
 
     attachment: {
-      url: {
-        type: String,
-        default: "",
+      url: { type: String, default: "" },
+      publicId: { type: String, default: "" },
+      fileName: { type: String, default: "" },
+      mimeType: { type: String, default: "" },
+      size: { type: Number, default: 0 },
+    },
+
+    // Message being replied to
+    replyTo: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Message",
+      default: null,
+    },
+
+    // One reaction per user per message
+    reactions: [
+      {
+        userId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
+          required: true,
+        },
+        emoji: {
+          type: String,
+          required: true,
+        },
       },
-      publicId: {
-        type: String,
-        default: "",
-      },
-      fileName: {
-        type: String,
-        default: "",
-      },
-      mimeType: {
-        type: String,
-        default: "",
-      },
-      size: {
-        type: Number,
-        default: 0,
-      },
+    ],
+
+    editedAt: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true }
