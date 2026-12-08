@@ -1,5 +1,6 @@
 import SignUp from "./SignUp";
 import LogIn from "./LogIn";
+import EditProfile from "./EditProfile";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import InstallPrompt from "./components/ui/InstallPrompt.jsx";
@@ -37,7 +38,10 @@ function App() {
           path="/signup"
           element={authUser ? <Navigate to="/" replace /> : <SignUp />}
         />
-
+        <Route
+  path="/edit-profile"
+  element={authUser ? <EditProfile /> : <Navigate to="/login" replace />}
+         />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
