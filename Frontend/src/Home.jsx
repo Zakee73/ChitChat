@@ -227,16 +227,19 @@ const fileInputRef = useRef(null);
               </div>
             </div>
             <div className="relative">
-  <Button
-    variant="ghost"
-    size="icon"
-    onClick={() => setShowProfile((prev) => !prev)}
-    className="h-12 w-12 text-slate-300 hover:bg-slate-800 hover:text-white"
-    aria-label="Toggle profile"
-  >
-    {showProfile ? <X size={30} /> : <CircleUser size={34} />}
-  </Button>
-
+  
+<Button
+  variant="ghost"
+  onClick={() => setShowProfile((prev) => !prev)}
+  className="!h-14 !w-14 !min-h-14 !min-w-14 p-0 text-slate-300 hover:bg-slate-800 hover:text-white"
+  aria-label="Toggle profile"
+>
+  {showProfile ? (
+    <X className="!h-10 !w-10" />
+  ) : (
+    <CircleUser className="!h-10 !w-10" />
+  )}
+</Button>
   {showProfile && (
     <div className="absolute right-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-700 bg-slate-900 p-4 shadow-2xl">
 
