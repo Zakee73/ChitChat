@@ -6,6 +6,7 @@ const useChatStore = create((set, get) => ({
   users: [],
   selectedUser: null,
   messages: [],
+  searchResults: [],
   isUsersLoading: false,
   isMessagesLoading: false,
   isSendingMessage: false,
@@ -28,7 +29,7 @@ const useChatStore = create((set, get) => ({
   },
 
   setSelectedUser: (user) => {
-    set({ selectedUser: user, messages: [] });
+    set({ selectedUser: user, messages: [], searchResults: [] });
   },
 
   getMessages: async (userId) => {
@@ -52,7 +53,7 @@ const useChatStore = create((set, get) => ({
     }
   },
 
-  sendMessage: async ({ message = "", file = null }) => {
+  sendMessage: async ({ message = "", file = null, replyTo = null }) => {
     const { selectedUser } = get();
 
     if (!selectedUser?._id || (!message.trim() && !file)) return null;
@@ -62,13 +63,9 @@ const useChatStore = create((set, get) => ({
     try {
       const formData = new FormData();
 
-      if (message.trim()) {
-        formData.append("message", message.trim());
-      }
-
-      if (file) {
-        formData.append("attachment", file);
-      }
+      if (message.trim()) formData.append("message", message.trim());
+      if (file) formData.append("attachment", file);
+      if (replyTo) formData.append("replyTo", replyTo);
 
       const response = await axiosInstance.post(
         `/message/send/${selectedUser._id}`,
@@ -77,9 +74,7 @@ const useChatStore = create((set, get) => ({
 
       const newMessage = response.data.newMessage;
 
-      if (!newMessage) {
-        throw new Error("Message response is missing");
-      }
+      if (!newMessage) throw new Error("Message response is missing");
 
       get().addMessage(newMessage);
       return newMessage;
@@ -94,18 +89,97 @@ const useChatStore = create((set, get) => ({
 
   addMessage: (newMessage) => {
     set((state) => {
-      const alreadyExists = state.messages.some(
-        (message) => message._id === newMessage._id
-      );
-
-      if (alreadyExists) return state;
+      if (state.messages.some((item) => item._id === newMessage._id)) {
+        return state;
+      }
 
       return { messages: [...state.messages, newMessage] };
     });
-  }, 
+  },
+
+  editMessage: async (messageId, message) => {
+    try {
+      const response = await axiosInstance.patch(
+        `/message/edit/${messageId}`,
+        { message }
+      );
+
+      const updatedMessage = response.data.updatedMessage;
+
+      set((state) => ({
+        messages: state.messages.map((item) =>
+          item._id === messageId ? updatedMessage : item
+        ),
+      }));
+
+      return true;
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not edit message");
+      return false;
+    }
+  },
+
+  deleteMessage: async (messageId) => {
+    try {
+      await axiosInstance.delete(`/message/delete/${messageId}`);
+
+      set((state) => ({
+        messages: state.messages.filter((item) => item._id !== messageId),
+      }));
+
+      return true;
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not delete message");
+      return false;
+    }
+  },
+
+  toggleReaction: async (messageId, emoji) => {
+    try {
+      const response = await axiosInstance.patch(
+        `/message/reaction/${messageId}`,
+        { emoji }
+      );
+
+      set((state) => ({
+        messages: state.messages.map((item) =>
+          item._id === messageId
+            ? { ...item, reactions: response.data.reactions }
+            : item
+        ),
+      }));
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not add reaction");
+    }
+  },
+
+  searchMessages: async (query) => {
+    const { selectedUser } = get();
+
+    if (!selectedUser?._id || !query.trim()) {
+      set({ searchResults: [] });
+      return;
+    }
+
+    try {
+      const response = await axiosInstance.get(
+        `/message/search/${selectedUser._id}`,
+        { params: { q: query.trim() } }
+      );
+
+      set({ searchResults: response.data || [] });
+    } catch (error) {
+      console.error("Search error:", error);
+      toast.error("Message search failed");
+    }
+  },
 
   clearChat: () => {
-    set({ selectedUser: null, messages: [] });
+    set({
+      selectedUser: null,
+      messages: [],
+      searchResults: [],
+    });
   },
 }));
 
