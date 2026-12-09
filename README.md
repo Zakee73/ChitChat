@@ -1,6 +1,6 @@
 
 <div align="center">
-
+ 
 # 💬 ChitChat
 
 ### Connect. Chat. Stay in the loop.
