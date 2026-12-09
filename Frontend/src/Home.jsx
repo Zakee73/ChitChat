@@ -807,6 +807,7 @@ export default function Home() {
                             
 
                             {/* Message actions */}
+                            <div className="mt-2 flex items-center justify-end gap-2">
                             
 
                               <button
