@@ -133,9 +133,7 @@ export default function Home() {
     (state) => state.deleteMessage
   );
 
-  const toggleReaction = useChatStore(
-    (state) => state.toggleReaction
-  );
+  
 
   const searchMessages = useChatStore(
     (state) => state.searchMessages
@@ -220,7 +218,7 @@ export default function Home() {
     setEditingMessage(null);
     setShowMessageSearch(false);
     setMessageSearch("");
-    setShowEmojiPicker(false);
+    
 
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -277,7 +275,7 @@ export default function Home() {
       setMessage("");
       setSelectedFile(null);
       setReplyTo(null);
-      setShowEmojiPicker(false);
+      
 
       if (fileInputRef.current) {
         fileInputRef.current.value = "";
@@ -323,7 +321,7 @@ export default function Home() {
     setReplyTo(null);
     setMessage(item.message || "");
     setSelectedFile(null);
-    setShowEmojiPicker(false);
+    
   }
 
   // Start replying
@@ -332,7 +330,7 @@ export default function Home() {
     setEditingMessage(null);
     setMessage("");
     setSelectedFile(null);
-    setShowEmojiPicker(false);
+    
   }
 
   // Scroll to a message search result
