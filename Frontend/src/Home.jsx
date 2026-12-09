@@ -7,7 +7,6 @@ import {
   Send,
   Paperclip,
   CheckCheck,
-  Smile,
   LogOut,
   CircleUser,
   X,
@@ -16,8 +15,6 @@ import {
   Trash2,
   ArrowLeft,
 } from "lucide-react";
-
-import EmojiPicker from "emoji-picker-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -92,8 +89,6 @@ export default function Home() {
   const [message, setMessage] = useState("");
   const [showChat, setShowChat] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
-  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-
   const fileInputRef = useRef(null);
 
   // Auth store
@@ -958,17 +953,7 @@ export default function Home() {
                     <Paperclip size={20} />
                   </Button>
 
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={() =>
-                      setShowEmojiPicker((prev) => !prev)
-                    }
-                    aria-label="Choose emoji"
-                  >
-                    <Smile size={20} />
-                  </Button>
+                  
 
                   <Input
                     value={message}
