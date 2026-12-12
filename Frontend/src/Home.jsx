@@ -778,36 +778,34 @@ export default function Home() {
                               )}
 
                             {/* Text */}
-                            {item.message && (
-                              <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
-                                {item.message}
-                              </p>
-                            )}
+                            {/* Text and timestamp */}
+<div className="text-sm leading-snug">
+  {item.message && (
+    <span className="whitespace-pre-wrap break-words">
+      {item.message}
+    </span>
+  )}
 
-                            {/* Edited label and timestamp */}
-                            <div
-                              className={`mt-1 flex items-center justify-end gap-1 text-[10px] ${
-                                mine
-                                  ? "text-emerald-100"
-                                  : "text-slate-400"
-                              }`}
-                            >
-                              {item.editedAt && (
-                                <span className="mr-1 opacity-80">
-                                  Edited
-                                </span>
-                              )}
+  <span
+    className={`ml-2 inline-flex items-center gap-1 whitespace-nowrap align-baseline text-[10px] ${
+      mine ? "text-emerald-100" : "text-slate-400"
+    }`}
+  >
+    {item.editedAt && (
+      <span className="opacity-80">Edited</span>
+    )}
 
-                              {formatMessageTime(item.createdAt)}
+    {formatMessageTime(item.createdAt)}
 
-                              {mine && <CheckCheck size={14} />}
-                            </div>
-
+    {mine && <CheckCheck size={14} />}
+  </span>
+</div>
+                            
                             {/* Reactions */}
                             
 
                             {/* Message actions */}
-                            <div className="mt-2 flex items-center justify-end gap-2">
+                            <div className="mt-1.5 flex items-center justify-end gap-2">
                             
 
                               <button
